@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AOT Procurement Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -35,7 +35,7 @@
 
   --navy:#0A1628;
 
-  --font:'Inter',sans-serif;
+  --font:'Noto Sans Thai',sans-serif;
   --font-th:'Noto Sans Thai',sans-serif;
 
   --r:14px;
@@ -46,7 +46,7 @@
   --sh2:0 8px 32px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.06);
 }
 
-html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-family:var(--font-th)}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-family:'Noto Sans Thai',sans-serif}
 
 /* ── SLIDE SYSTEM ── */
 .slides{width:100%;height:100vh;overflow:hidden;position:relative}
@@ -147,33 +147,44 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .alert-x:hover{color:var(--ink)}
 
 /* KPI */
-.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
 .kpi{
-  background:var(--card);border:1px solid var(--border);
-  border-radius:var(--r2);padding:20px 22px 18px;
-  box-shadow:var(--sh);position:relative;overflow:hidden;
+  background:#FFFFFF;
+  border:0.5px solid #E5E7EB;
+  border-radius:16px;
+  padding:24px 26px 22px;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+  position:relative;overflow:hidden;
   transition:box-shadow .2s,transform .2s;
 }
-.kpi:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
-.kpi-accent{position:absolute;top:0;left:0;right:0;height:2px;border-radius:var(--r2) var(--r2) 0 0}
-.k1 .kpi-accent{background:var(--blue)}
-.k2 .kpi-accent{background:var(--amber)}
-.k3 .kpi-accent{background:var(--red)}
-.k4 .kpi-accent{background:var(--green)}
+.kpi:hover{box-shadow:0 4px 16px rgba(0,0,0,.10);transform:translateY(-2px)}
+.k1{background:linear-gradient(135deg,#1E3A7B 0%,#2E5FBF 55%,#4A84E0 100%);border-color:transparent}
+.kpi-accent{display:none}
 
-.kpi-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.kpi-lbl{font-family:var(--font-th);font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.02em;text-transform:uppercase;line-height:1.4}
-.kpi-ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center}
-.kpi-ic svg{width:13px;height:13px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.k1 .kpi-ic{background:var(--blue-l)}.k1 .kpi-ic svg{stroke:var(--blue)}
+.kpi-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.kpi-lbl{
+  font-family:var(--font-th);font-size:13px;font-weight:500;
+  color:#6B7280;line-height:1.4;letter-spacing:.01em;
+}
+.k1 .kpi-lbl{color:rgba(255,255,255,.75)}
+.kpi-ic{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.kpi-ic svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k1 .kpi-ic{background:rgba(255,255,255,.18)}.k1 .kpi-ic svg{stroke:rgba(255,255,255,.95)}
 .k2 .kpi-ic{background:var(--amber-l)}.k2 .kpi-ic svg{stroke:var(--amber)}
 .k3 .kpi-ic{background:var(--red-l)}.k3 .kpi-ic svg{stroke:var(--red)}
 .k4 .kpi-ic{background:var(--green-l)}.k4 .kpi-ic svg{stroke:var(--green)}
 
-.kpi-val{font-family:var(--font);font-size:34px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--ink)}
-.kpi-ft{display:flex;align-items:baseline;gap:5px;margin-top:7px}
-.kpi-tag{font-family:var(--font);font-size:11.5px;font-weight:600}
-.kpi-note{font-family:var(--font-th);font-size:11px;color:var(--ink3)}
+.kpi-val{
+  font-family:var(--font-th);font-size:52px;font-weight:600;
+  line-height:1;color:#0F172A;letter-spacing:-.02em;
+}
+.k1 .kpi-val{color:#ffffff}
+.kpi-ft{display:flex;align-items:baseline;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,.06)}
+.k1 .kpi-ft{border-top-color:rgba(255,255,255,.15)}
+.kpi-tag{font-family:var(--font-th);font-size:12px;font-weight:500;color:#9CA3AF}
+.k1 .kpi-tag{color:rgba(255,255,255,.65)}
+.kpi-note{font-family:var(--font-th);font-size:12px;color:#9CA3AF}
+.k1 .kpi-note{color:rgba(255,255,255,.65)}
 .cb{color:var(--blue)}.cr{color:var(--red)}.ca{color:var(--amber)}.cg{color:var(--green)}
 
 /* Main grid */
@@ -182,40 +193,63 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 
 /* Card base */
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);box-shadow:var(--sh);overflow:hidden}
-.card-hd{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 20px 0}
-.c-title{font-family:var(--font);font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
-.c-sub{font-family:var(--font-th);font-size:11px;color:var(--ink3);margin-top:2px}
+.card-hd{display:flex;align-items:flex-start;justify-content:space-between;padding:18px 22px 0}
+.c-title{font-family:var(--font-th);font-size:15px;font-weight:700;color:var(--ink)}
+.c-sub{font-family:var(--font-th);font-size:12px;color:var(--ink3);margin-top:3px}
 
 /* ── DONUT CARD ── */
-.donut-body{display:flex;align-items:center;gap:20px;padding:14px 20px 18px}
-.donut-wrap{position:relative;width:110px;height:110px;flex-shrink:0}
-.donut-wrap canvas{position:absolute;top:0;left:0}
+.donut-body{display:flex;align-items:center;gap:22px;padding:14px 20px 14px}
+.donut-wrap{position:relative;width:150px;height:150px;flex-shrink:0}
+.donut-wrap canvas{position:absolute;top:0;left:0;width:150px!important;height:150px!important}
 .donut-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.donut-n{font-family:var(--font);font-size:26px;font-weight:700;letter-spacing:-.05em;color:var(--ink);line-height:1}
-.donut-l{font-family:var(--font-th);font-size:10px;color:var(--ink3);margin-top:2px}
+.donut-n{font-family:var(--font-th);font-size:32px;font-weight:400;color:var(--ink);line-height:1}
+.donut-l{font-family:var(--font-th);font-size:11px;color:var(--ink3);margin-top:4px}
 
-.leg-list{flex:1}
-.leg-row{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.leg-list{flex:1;min-width:0}
+.leg-row{display:flex;align-items:center;gap:10px;margin-bottom:13px}
 .leg-row:last-child{margin-bottom:0}
-.leg-col{width:9px;height:9px;border-radius:3px;flex-shrink:0}
-.leg-txt{font-family:var(--font-th);font-size:12px;color:var(--ink2);flex:1}
-.leg-num{font-family:var(--font);font-size:13px;font-weight:700;color:var(--ink)}
+.leg-col{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+.leg-txt{font-family:var(--font-th);font-size:13px;color:var(--ink2);flex:1;min-width:0}
+.leg-num{font-family:var(--font-th);font-size:22px;font-weight:500;color:var(--ink);flex-shrink:0;min-width:28px;text-align:left}
 
 .stat-strip{border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr)}
-.stat-c{padding:12px 0;text-align:center;border-right:1px solid var(--border)}
+.stat-c{padding:14px 0;text-align:center;border-right:1px solid var(--border)}
 .stat-c:last-child{border-right:none}
-.stat-v{font-family:var(--font);font-size:16px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
-.stat-l{font-family:var(--font-th);font-size:10px;color:var(--ink3);margin-top:2px}
+.stat-v{font-family:var(--font-th);font-size:17px;font-weight:600;color:var(--ink)}
+.stat-l{font-family:var(--font-th);font-size:10.5px;color:var(--ink3);margin-top:3px}
+
+/* ── COMPARISON DONUT ── */
+.cmp-body{display:flex;align-items:center;gap:20px;padding:14px 20px 14px}
+.cmp-wrap{position:relative;width:150px;height:150px;flex-shrink:0}
+.cmp-wrap canvas{position:absolute;top:0;left:0;width:150px!important;height:150px!important}
+.cmp-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cmp-pct{font-family:var(--font-th);font-size:28px;font-weight:300;line-height:1}
+.cmp-lbl{font-family:var(--font-th);font-size:10px;color:var(--ink3);margin-top:3px;text-align:center}
+.cmp-legend{flex:1;display:flex;flex-direction:column;gap:16px}
+.cmp-item{display:flex;align-items:center;gap:12px}
+.cmp-num-box{
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-th);font-size:12px;font-weight:600;
+  flex-shrink:0;
+}
+.cmp-num-box.blue{background:#0066CC;color:#fff}
+.cmp-num-box.red{background:#FF3B30;color:#fff}
+.cmp-item-r{flex:1}
+.cmp-item-name{font-family:var(--font-th);font-size:12.5px;color:var(--ink2);font-weight:500}
+.cmp-item-pct{font-family:var(--font-th);font-size:20px;font-weight:300;line-height:1.1;margin-top:2px}
+.cmp-item-pct.blue{color:#0066CC}
+.cmp-item-pct.red{color:#FF3B30}
 
 /* ── PROGRESS CARD ── */
-.prog-body{padding:10px 20px 18px}
-.prog-item{margin-bottom:14px}
+.prog-body{padding:12px 22px 20px}
+.prog-item{margin-bottom:18px}
 .prog-item:last-child{margin-bottom:0}
-.prog-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
-.prog-name{font-family:var(--font-th);font-size:12px;font-weight:600;color:var(--ink)}
-.prog-pct{font-family:var(--font);font-size:12.5px;font-weight:700}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.prog-name{font-family:var(--font-th);font-size:13.5px;font-weight:600;color:var(--ink)}
+.prog-pct{font-family:var(--font-th);font-size:14px;font-weight:700}
 .prog-track{
-  height:7px;
+  height:14px;
   background:rgba(0,0,0,.06);
   border-radius:100px;overflow:hidden;
   position:relative;
@@ -228,22 +262,22 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .prog-fill::after{
   content:'';
   position:absolute;top:0;left:0;right:0;bottom:0;
-  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.25) 50%,transparent 100%);
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.20) 50%,transparent 100%);
   border-radius:100px;
 }
-.prog-ft{display:flex;justify-content:space-between;align-items:center;margin-top:5px}
-.prog-step{font-family:var(--font-th);font-size:10.5px;color:var(--ink3)}
+.prog-ft{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.prog-step{font-family:var(--font-th);font-size:12px;color:var(--ink3)}
 
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;padding:2.5px 8px;border-radius:100px}
-.badge::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:100px}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
 .bd-blue{background:var(--blue-l);color:#004AA0}.bd-blue::before{background:var(--blue)}
 .bd-red{background:var(--red-l);color:#B91C1C}.bd-red::before{background:var(--red)}
 .bd-amber{background:var(--amber-l);color:#B45309}.bd-amber::before{background:var(--amber);animation:blink 1.4s infinite}
 
 /* Bar chart section inside card */
-.mini-chart{border-top:1px solid var(--border);padding:14px 20px 16px}
-.mini-chart-lbl{font-family:var(--font);font-size:10px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-.mini-chart-box{position:relative;height:88px}
+.mini-chart{border-top:1px solid var(--border);padding:16px 22px 18px}
+.mini-chart-lbl{font-family:var(--font-th);font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+.mini-chart-box{position:relative;height:130px}
 
 /* ── PROJECT TABLE ── */
 .tbl-hd{
@@ -252,42 +286,42 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
   background:rgba(0,0,0,.025);
   border-bottom:1px solid var(--border);
 }
-.tbl-hd-c{font-family:var(--font);font-size:10px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em}
+.tbl-hd-c{font-family:var(--font-th);font-size:11.5px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
 
 .tbl-row{
   display:grid;grid-template-columns:36px 1fr 110px 140px 130px;
-  padding:12px 20px;border-bottom:1px solid var(--border);
+  padding:14px 22px;border-bottom:1px solid var(--border);
   align-items:center;gap:8px;transition:background .12s;
 }
 .tbl-row:hover{background:rgba(0,0,0,.02)}
 .tbl-row:last-child{border-bottom:none}
 
-.tbl-idx{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:10.5px;font-weight:700;flex-shrink:0}
+.tbl-idx{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--font-th);font-size:11.5px;font-weight:700;flex-shrink:0}
 .ix-b{background:var(--blue-l);color:var(--blue)}
 .ix-r{background:var(--red-l);color:var(--red)}
 
-.tbl-name{font-family:var(--font-th);font-size:12px;font-weight:600;color:var(--ink);line-height:1.4}
-.tbl-sub{font-family:var(--font-th);font-size:10.5px;color:var(--ink3);margin-top:1px}
+.tbl-name{font-family:var(--font-th);font-size:13px;font-weight:600;color:var(--ink);line-height:1.45}
+.tbl-sub{font-family:var(--font-th);font-size:11.5px;color:var(--ink3);margin-top:2px}
 
-.tbl-prog-n{font-family:var(--font);font-size:11px;font-weight:700;margin-bottom:4px}
-.tbl-prog-t{height:5px;background:rgba(0,0,0,.07);border-radius:100px;overflow:hidden}
+.tbl-prog-n{font-family:var(--font-th);font-size:13px;font-weight:700;margin-bottom:5px}
+.tbl-prog-t{height:12px;background:rgba(0,0,0,.07);border-radius:100px;overflow:hidden}
 .tbl-prog-f{height:100%;border-radius:100px;transition:width 1.1s ease}
-.tbl-step-txt{font-family:var(--font-th);font-size:11px;color:var(--ink3)}
+.tbl-step-txt{font-family:var(--font-th);font-size:12px;color:var(--ink3)}
 
 /* KPI insight strip */
 .ins-row{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);background:rgba(0,0,0,.015)}
-.ins-c{padding:14px 20px;border-right:1px solid var(--border)}
+.ins-c{padding:16px 22px;border-right:1px solid var(--border)}
 .ins-c:last-child{border-right:none}
-.ins-v{font-family:var(--font);font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.ins-l{font-family:var(--font-th);font-size:10.5px;color:var(--ink3);margin-top:3px;line-height:1.4}
+.ins-v{font-family:var(--font-th);font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.ins-l{font-family:var(--font-th);font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.4}
 
 /* ── TIMELINE CARD ── */
-.tl-body{padding:10px 20px 18px}
-.tl-item{display:flex;gap:12px;padding:5px 0;position:relative}
-.tl-item:not(:last-child)::after{content:'';position:absolute;left:11px;top:28px;bottom:-5px;width:1px;background:var(--border)}
+.tl-body{padding:10px 22px 18px}
+.tl-item{display:flex;gap:12px;padding:6px 0;position:relative}
+.tl-item:not(:last-child)::after{content:'';position:absolute;left:11px;top:28px;bottom:-6px;width:1px;background:var(--border)}
 .tl-item.s-done:not(:last-child)::after{background:var(--blue-l)}
 
-.tl-dot{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;margin-top:1px}
+.tl-dot{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;margin-top:2px}
 .tl-dot svg{width:9px;height:9px;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .s-done .tl-dot{background:var(--blue)}
 .s-done .tl-dot svg{stroke:#fff}
@@ -296,10 +330,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .s-wait .tl-dot{background:var(--w);border:1.5px solid var(--border2)}
 .s-wait .tl-dot svg{stroke:var(--ink4)}
 
-.tl-lbl{font-family:var(--font-th);font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.tl-lbl{font-family:var(--font-th);font-size:13px;font-weight:600;color:var(--ink);line-height:1.4}
 .s-wait .tl-lbl{color:var(--ink4);font-weight:400}
 .s-active .tl-lbl{color:var(--amber)}
-.tl-note{font-family:var(--font-th);font-size:10.5px;color:var(--ink3);margin-top:2px}
+.tl-note{font-family:var(--font-th);font-size:12px;color:var(--ink3);margin-top:2px}
 
 /* ── PROJECT SLIDES ── */
 .proj-slide{padding:52px 0 0;background:var(--bg);min-height:100vh}
@@ -465,69 +499,102 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
   <!-- KPI -->
   <div class="kpi-row">
     <div class="kpi k1">
-      <div class="kpi-accent"></div>
       <div class="kpi-hd">
         <div class="kpi-lbl">โครงการทั้งหมด</div>
         <div class="kpi-ic"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div>
       </div>
       <div class="kpi-val">3</div>
-      <div class="kpi-ft"><span class="kpi-tag cb">ปีงบประมาณ 2569</span><span class="kpi-note">· ทชร.</span></div>
+      <div class="kpi-ft"><span class="kpi-tag">โครงการ</span></div>
     </div>
     <div class="kpi k2">
-      <div class="kpi-accent"></div>
       <div class="kpi-hd">
         <div class="kpi-lbl">อยู่ระหว่างดำเนินการ</div>
         <div class="kpi-ic"><svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.5 15a9 9 0 11-2.1-9.4L23 10"/></svg></div>
       </div>
       <div class="kpi-val">1</div>
-      <div class="kpi-ft"><span class="kpi-tag ca">33%</span><span class="kpi-note">ของโครงการทั้งหมด</span></div>
+      <div class="kpi-ft"><span class="kpi-tag">33%</span><span class="kpi-note">ของโครงการทั้งหมด</span></div>
     </div>
     <div class="kpi k3">
-      <div class="kpi-accent"></div>
       <div class="kpi-hd">
         <div class="kpi-lbl">ยกเลิกการจัดหา</div>
         <div class="kpi-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
       </div>
       <div class="kpi-val">2</div>
-      <div class="kpi-ft"><span class="kpi-tag cr">67%</span><span class="kpi-note">อัตราการยกเลิก</span></div>
+      <div class="kpi-ft"><span class="kpi-tag">67%</span><span class="kpi-note">อัตราการยกเลิก</span></div>
     </div>
     <div class="kpi k4">
-      <div class="kpi-accent"></div>
       <div class="kpi-hd">
         <div class="kpi-lbl">ความสำเร็จเฉลี่ย</div>
         <div class="kpi-ic"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
       </div>
       <div class="kpi-val">77%</div>
-      <div class="kpi-ft"><span class="kpi-tag cg">เฉลี่ย</span><span class="kpi-note">ทั้ง 3 โครงการ</span></div>
+      <div class="kpi-ft"><span class="kpi-tag">เฉลี่ย</span><span class="kpi-note">ทั้ง 3 โครงการ</span></div>
     </div>
   </div>
 
   <!-- Row 1 -->
-  <div class="grid2">
-    <!-- Donut -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;align-items:stretch">
+
+    <!-- Donut 1: ภาพรวม -->
     <div class="card">
       <div class="card-hd">
         <div><div class="c-title">สถานะโครงการภาพรวม</div><div class="c-sub">แบ่งตามสถานะปัจจุบัน · ปีงบ 2569</div></div>
       </div>
       <div class="donut-body">
         <div class="donut-wrap">
-          <canvas id="donut" width="110" height="110"></canvas>
+          <canvas id="donut" width="150" height="150"></canvas>
           <div class="donut-mid"><div class="donut-n">3</div><div class="donut-l">โครงการ</div></div>
         </div>
         <div class="leg-list">
-          <div class="leg-row"><div class="leg-col" style="background:var(--blue)"></div><div class="leg-txt">อยู่ระหว่างดำเนินการ</div><div class="leg-num">1</div></div>
-          <div class="leg-row"><div class="leg-col" style="background:var(--red)"></div><div class="leg-txt">ยกเลิกการจัดหา</div><div class="leg-num">2</div></div>
-          <div class="leg-row"><div class="leg-col" style="background:#AEAEB2"></div><div class="leg-txt">ดำเนินการแล้วเสร็จ</div><div class="leg-num">0</div></div>
+          <div class="leg-row"><div class="leg-col" style="background:#0066CC"></div><div class="leg-txt">อยู่ระหว่างดำเนินการ</div><div class="leg-num">1</div></div>
+          <div class="leg-row"><div class="leg-col" style="background:#FF3B30"></div><div class="leg-txt">ยกเลิกการจัดหา</div><div class="leg-num">2</div></div>
+          <div class="leg-row"><div class="leg-col" style="background:#34C759"></div><div class="leg-txt">ดำเนินการแล้วเสร็จ</div><div class="leg-num">0</div></div>
         </div>
       </div>
       <div class="stat-strip">
-        <div class="stat-c"><div class="stat-v cb">77%</div><div class="stat-l">เฉลี่ยความสำเร็จ</div></div>
-        <div class="stat-c"><div class="stat-v cr">67%</div><div class="stat-l">อัตราการยกเลิก</div></div>
-        <div class="stat-c"><div class="stat-v cg">85%</div><div class="stat-l">สูงสุดรายโครงการ</div></div>
+        <div class="stat-c"><div class="stat-v cb">77%</div><div class="stat-l">% ความสำเร็จเฉลี่ย (3 โครงการ)</div></div>
+        <div class="stat-c"><div class="stat-v cr">67%</div><div class="stat-l">ยกเลิก 2 ใน 3 โครงการ</div></div>
+        <div class="stat-c"><div class="stat-v" style="color:#34C759">0</div><div class="stat-l">โครงการเสร็จสมบูรณ์</div></div>
       </div>
     </div>
 
-    <!-- Progress -->
+    <!-- Donut 2: สัดส่วนสถานะงาน -->
+    <div class="card">
+      <div class="card-hd">
+        <div><div class="c-title">สัดส่วนสถานะงาน</div><div class="c-sub">% เปรียบเทียบ ดำเนินการ vs ยกเลิก</div></div>
+      </div>
+      <div class="cmp-body">
+        <div class="cmp-wrap">
+          <canvas id="donutCmp" width="150" height="150"></canvas>
+          <div class="cmp-mid">
+            <div class="cmp-pct" style="color:#D93025">67%</div>
+            <div class="cmp-lbl">ยกเลิก</div>
+          </div>
+        </div>
+        <div class="cmp-legend">
+          <div class="cmp-item">
+            <div class="cmp-num-box blue">1</div>
+            <div class="cmp-item-r">
+              <div class="cmp-item-name">อยู่ระหว่างดำเนินการ</div>
+              <div class="cmp-item-pct blue">33%</div>
+            </div>
+          </div>
+          <div class="cmp-item">
+            <div class="cmp-num-box red">2</div>
+            <div class="cmp-item-r">
+              <div class="cmp-item-name">ยกเลิกการจัดหา</div>
+              <div class="cmp-item-pct red">67%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-strip" style="grid-template-columns:1fr 1fr">
+        <div class="stat-c"><div class="stat-v" style="color:#0066CC">1 โครงการ</div><div class="stat-l">กำลังดำเนินการ</div></div>
+        <div class="stat-c"><div class="stat-v" style="color:#FF3B30">2 โครงการ</div><div class="stat-l">ถูกยกเลิก</div></div>
+      </div>
+    </div>
+
+    <!-- Progress card -->
     <div class="card">
       <div class="card-hd" style="padding-bottom:12px">
         <div><div class="c-title">ความคืบหน้ารายโครงการ</div><div class="c-sub">จากจำนวนขั้นตอนที่ดำเนินการแล้ว / ทั้งหมด</div></div>
@@ -536,36 +603,30 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
         <div class="prog-item">
           <div class="prog-top">
             <span class="prog-name">โครงการ 01 · สำรวจและออกแบบ VIP / อาคารสำนักงาน ทชร.</span>
-            <span class="prog-pct cr">73%</span>
+            <span class="prog-pct" style="color:#FF3B30">73%</span>
           </div>
-          <div class="prog-track"><div class="prog-fill" data-w="73" style="background:var(--red);width:0%"></div></div>
+          <div class="prog-track"><div class="prog-fill" data-w="73" style="background:#FF3B30;width:0%"></div></div>
           <div class="prog-ft"><span class="prog-step">ขั้นตอนที่ 11.1 — ยกเลิกการจัดหา</span><span class="badge bd-red">ยกเลิก</span></div>
         </div>
         <div class="prog-item">
           <div class="prog-top">
             <span class="prog-name">โครงการ 02 · ปรับปรุงทางวิ่ง 03-21 ทชร.</span>
-            <span class="prog-pct cb">85%</span>
+            <span class="prog-pct" style="color:#0066CC">85%</span>
           </div>
-          <div class="prog-track"><div class="prog-fill" data-w="85" style="background:var(--blue);width:0%"></div></div>
+          <div class="prog-track"><div class="prog-fill" data-w="85" style="background:#0066CC;width:0%"></div></div>
           <div class="prog-ft"><span class="prog-step">ขั้นตอนที่ 12 — เข้าบอร์ดพิจารณา</span><span class="badge bd-amber">กำลังดำเนินการ</span></div>
         </div>
         <div class="prog-item">
           <div class="prog-top">
             <span class="prog-name">โครงการ 03 · ควบคุมงานปรับปรุงทางวิ่ง 03-21 ทชร.</span>
-            <span class="prog-pct cr">73%</span>
+            <span class="prog-pct" style="color:#FF3B30">73%</span>
           </div>
-          <div class="prog-track"><div class="prog-fill" data-w="73" style="background:var(--red);width:0%"></div></div>
+          <div class="prog-track"><div class="prog-fill" data-w="73" style="background:#FF3B30;width:0%"></div></div>
           <div class="prog-ft"><span class="prog-step">ขั้นตอนที่ 11.1 — ยกเลิกการจัดหา</span><span class="badge bd-red">ยกเลิก</span></div>
         </div>
       </div>
-      <div class="mini-chart">
-        <div class="mini-chart-lbl">% ความสำเร็จเปรียบเทียบ</div>
-        <div class="mini-chart-box"><canvas id="barChart"></canvas></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Row 2 -->
+    </div><!-- /progress card -->
+  </div><!-- /row1 3-col grid -->
   <div class="grid-32">
     <!-- Table -->
     <div class="card">
@@ -583,29 +644,34 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
         <div class="tbl-row">
           <div class="tbl-idx ix-r">01</div>
           <div><div class="tbl-name">งานจ้างสำรวจและออกแบบอาคารรับรองบุคคลสำคัญ อาคารสำนักงาน และปรับปรุงอาคารผู้โดยสาร ทชร.</div><div class="tbl-sub">ไม่ผ่านข้อเสนอด้านคุณภาพ (ส่วนที่ ๒)</div></div>
-          <div><div class="tbl-prog-n cr">73%</div><div class="tbl-prog-t"><div class="tbl-prog-f" data-w="73" style="background:var(--red);width:0%"></div></div></div>
+          <div><div class="tbl-prog-n" style="color:#FF3B30">73%</div><div class="tbl-prog-t"><div class="tbl-prog-f" data-w="73" style="background:#FF3B30;width:0%"></div></div></div>
           <div class="tbl-step-txt">ขั้นตอน 11.1 / 13</div>
           <div><span class="badge bd-red">ยกเลิกการจัดหา</span></div>
         </div>
         <div class="tbl-row">
           <div class="tbl-idx ix-b">02</div>
           <div><div class="tbl-name">งานจ้างปรับปรุงทางวิ่ง 03-21 ทชร.</div><div class="tbl-sub">เข้าบอร์ดพิจารณาอนุมัติสั่งจ้าง</div></div>
-          <div><div class="tbl-prog-n cb">85%</div><div class="tbl-prog-t"><div class="tbl-prog-f" data-w="85" style="background:var(--blue);width:0%"></div></div></div>
+          <div><div class="tbl-prog-n" style="color:#0066CC">85%</div><div class="tbl-prog-t"><div class="tbl-prog-f" data-w="85" style="background:#0066CC;width:0%"></div></div></div>
           <div class="tbl-step-txt">ขั้นตอน 12 / 13</div>
           <div><span class="badge bd-amber">อยู่ระหว่างดำเนินการ</span></div>
         </div>
         <div class="tbl-row">
           <div class="tbl-idx ix-r">03</div>
           <div><div class="tbl-name">งานจ้างควบคุมงานปรับปรุงทางวิ่ง 03-21 ทชร.</div><div class="tbl-sub">ไม่ผ่านข้อเสนอด้านคุณภาพ (ส่วนที่ ๒)</div></div>
-          <div><div class="tbl-prog-n cr">73%</div><div class="tbl-prog-t"><div class="tbl-prog-f" data-w="73" style="background:var(--red);width:0%"></div></div></div>
+          <div><div class="tbl-prog-n" style="color:#FF3B30">73%</div><div class="tbl-prog-t"><div class="tbl-prog-f" data-w="73" style="background:#FF3B30;width:0%"></div></div></div>
           <div class="tbl-step-txt">ขั้นตอน 11.1 / 13</div>
           <div><span class="badge bd-red">ยกเลิกการจัดหา</span></div>
         </div>
       </div>
-      <div class="ins-row">
-        <div class="ins-c"><div class="ins-v cr">2</div><div class="ins-l">โครงการรอ<br>ดำเนินการต่อ</div></div>
-        <div class="ins-c"><div class="ins-v ca">100%</div><div class="ins-l">เหตุยกเลิก:<br>ข้อเสนอคุณภาพ</div></div>
-        <div class="ins-c"><div class="ins-v cb">77%</div><div class="ins-l">ความสำเร็จ<br>เฉลี่ยรวม</div></div>
+      <div class="ins-row" style="grid-template-columns:1fr 1fr">
+        <div class="ins-c" style="padding:20px 28px">
+          <div class="ins-v cr" style="font-size:36px">2</div>
+          <div class="ins-l" style="font-size:13px;margin-top:6px">โครงการรอดำเนินการต่อ</div>
+        </div>
+        <div class="ins-c" style="padding:20px 28px">
+          <div class="ins-v ca" style="font-size:36px">100%</div>
+          <div class="ins-l" style="font-size:13px;margin-top:6px">เหตุยกเลิก: ข้อเสนอด้านคุณภาพ</div>
+        </div>
       </div>
     </div>
 
@@ -877,35 +943,44 @@ function goSlide(n){
   if(n===3&&!window.g3done){initGauge('gauge3',73,'#FF3B30');window.g3done=true}
 }
 
-// ── Donut
+// ── Donut 1: ภาพรวม — ดำเนินการ=Blue, ยกเลิก=Red, เสร็จ=Green (Pantone consistent)
 new Chart(document.getElementById('donut'),{
   type:'doughnut',
   data:{
-    labels:['ดำเนินการ','ยกเลิก','เสร็จ'],
-    datasets:[{data:[1,2,0.02],backgroundColor:['#0066CC','#FF3B30','#AEAEB2'],borderWidth:0,hoverOffset:4}]
-  },
-  options:{cutout:'72%',responsive:false,animation:{duration:900},plugins:{legend:{display:false},tooltip:{callbacks:{label:l=>' '+l.label+': '+(l.label==='เสร็จ'?'0':Math.round(l.raw))+' โครงการ'}}}}
-});
-
-// ── Bar chart
-new Chart(document.getElementById('barChart'),{
-  type:'bar',
-  data:{
-    labels:['โครงการ 01','โครงการ 02','โครงการ 03'],
+    labels:['อยู่ระหว่างดำเนินการ','ยกเลิกการจัดหา','ดำเนินการแล้วเสร็จ'],
     datasets:[{
-      data:[73,85,73],
-      backgroundColor:['rgba(255,59,48,.1)','rgba(0,102,204,.1)','rgba(255,59,48,.1)'],
-      borderColor:['#FF3B30','#0066CC','#FF3B30'],
-      borderWidth:1.5,borderRadius:5,borderSkipped:false
+      data:[1,2,0.15],
+      backgroundColor:['#0066CC','#FF3B30','#34C759'],
+      borderWidth:0,
+      hoverOffset:4
     }]
   },
   options:{
-    indexAxis:'y',responsive:true,maintainAspectRatio:false,
-    scales:{
-      x:{max:100,min:0,grid:{color:'rgba(0,0,0,.04)'},border:{display:false},ticks:{font:{size:9.5,family:"'Inter'"},callback:v=>v+'%'}},
-      y:{grid:{display:false},border:{display:false},ticks:{font:{size:10,family:"'Noto Sans Thai'",weight:'500'}}}
-    },
-    plugins:{legend:{display:false},tooltip:{callbacks:{label:l=>' '+l.raw+'%'}}}
+    cutout:'64%',responsive:false,
+    animation:{duration:1000,easing:'easeInOutQuart'},
+    plugins:{
+      legend:{display:false},
+      tooltip:{callbacks:{label:l=>' '+l.label+': '+(l.dataIndex===2?'0':l.raw)+' โครงการ'}}
+    }
+  }
+});
+
+// ── Donut 2: ดำเนินการ=Blue, ยกเลิก=Red
+new Chart(document.getElementById('donutCmp'),{
+  type:'doughnut',
+  data:{
+    labels:['อยู่ระหว่างดำเนินการ','ยกเลิกการจัดหา'],
+    datasets:[{
+      data:[33,67],
+      backgroundColor:['#0066CC','#FF3B30'],
+      borderWidth:0,
+      hoverOffset:5
+    }]
+  },
+  options:{
+    cutout:'64%',responsive:false,
+    animation:{duration:1000,easing:'easeInOutQuart'},
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:l=>' '+l.label+': '+l.raw+'%'}}}
   }
 });
 
